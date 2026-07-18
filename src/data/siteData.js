@@ -145,7 +145,7 @@ export const siteConfig = {
     administrasi: {
       title: 'Peta Administrasi',
       description: 'Peta administrasi wilayah',
-      image: null, // Ganti: '/images/peta-administrasi.jpg'
+      image: '/peta-air.jpeg',
       gmapsUrl: 'https://www.google.com/maps/place/Dukuh+Bulak,+Tuksono,+Sentolo,+Kabupaten+Kulon+Progo,+Daerah+Istimewa+Yogyakarta/',
     },
   },
