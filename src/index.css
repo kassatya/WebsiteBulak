@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@theme {
+  /* ── Brown & Cream palette ── */
+  --color-leaf-50: #fdfaf7;
+  --color-leaf-100: #f4eae1;
+  --color-leaf-200: #e7d4c1;
+  --color-leaf-300: #d8baa0;
+  --color-leaf-400: #c59b7b;
+  --color-leaf-500: #b07e5b;
+  --color-leaf-600: #8c5d3a;
+  --color-leaf-700: #734c2f;
+  --color-leaf-800: #5c3b24;
+  --color-leaf-900: #422a19;
+  --color-leaf-950: #29190f;
+
+  /* ── Wood / Brown accent ── */
+  --color-wood-50: #fdf8f0;
+  --color-wood-100: #f5f0eb;
+  --color-wood-200: #e8ddd0;
+  --color-wood-300: #d4c4ab;
+  --color-wood-400: #b8a07a;
+  --color-wood-500: #8b6f47;
+  --color-wood-600: #7a5f3a;
+  --color-wood-700: #6b4f2e;
+  --color-wood-800: #5a4226;
+  --color-wood-900: #4a3620;
+
+  /* ── Warm neutrals (backgrounds) ── */
+  --color-warm-50: #faf9f6;
+  --color-warm-100: #f4f2ed;
+  --color-warm-200: #eae7e0;
+
+  /* ── Typography ── */
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-warm-50);
+  }
+  ::selection {
+    background-color: var(--color-leaf-200);
+    color: var(--color-leaf-900);
+  }
+}
