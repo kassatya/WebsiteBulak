@@ -143,8 +143,8 @@ export const siteConfig = {
       gmapsUrl: 'https://www.google.com/maps/place/Bulak,+Tuksono,+Kec.+Sentolo,+Kabupaten+Kulon+Progo,+Daerah+Istimewa+Yogyakarta/@-7.873994,110.2428231,16z/data=!3m1!4b1!4m6!3m5!1s0x2e7af945563b98b3:0x2237354c2beae5e1!8m2!3d-7.8727071!4d110.2489679!16s%2Fg%2F11g0gc5nqg?entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D',
     },
     administrasi: {
-      title: 'Peta Administrasi',
-      description: 'Peta administrasi wilayah',
+      title: 'Peta Persebaran Kelayakan Air Sumur',
+      description: 'Peta persebaran kelayakan air sumur di Padukuhan Bulak',
       image: '/peta-air.jpeg',
       gmapsUrl: 'https://www.google.com/maps/place/Dukuh+Bulak,+Tuksono,+Sentolo,+Kabupaten+Kulon+Progo,+Daerah+Istimewa+Yogyakarta/',
     },
