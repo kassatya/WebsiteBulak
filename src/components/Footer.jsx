@@ -6,6 +6,7 @@ const footerNav = [
   { label: 'Demografi', href: '#demografi' },
   { label: 'UMKM', href: '#umkm' },
   { label: 'Artikel', href: '#artikel' },
+  { label: 'Budaya', href: '#budaya' },
   { label: 'Kontak Darurat', href: '#kontak-darurat' },
   { label: 'Peta', href: '#peta' },
 ];
