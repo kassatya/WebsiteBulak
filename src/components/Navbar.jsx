@@ -6,6 +6,7 @@ const navLinks = [
   { label: 'Demografi', href: '#demografi' },
   { label: 'UMKM', href: '#umkm' },
   { label: 'Artikel', href: '#artikel' },
+  { label: 'Budaya', href: '#budaya' },
   { label: 'Kontak', href: '#kontak-darurat' },
   { label: 'Peta', href: '#peta' },
   { label: 'Alamat', href: '#alamat' },

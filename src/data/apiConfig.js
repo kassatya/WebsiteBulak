@@ -34,6 +34,7 @@ const SHEET_UMKM = 'UMKM Bulak';
 const SHEET_STATS = 'Statistik Bulak';
 const SHEET_ARTIKEL = 'Artikel Bulak';
 const SHEET_KONTAK = 'Kontak & Nomor Darurat Bulak';
+const SHEET_BUDAYA = 'Budaya & Edukasi Bulak';
 
 /**
  * Membangun URL Google Sheets gviz/tq untuk mengambil data
@@ -68,4 +69,11 @@ export const API_CONFIG = {
    * URL untuk data Kontak & Nomor Darurat (Tab: Kontak & Nomor Darurat Bulak).
    */
   kontak: isConfigured ? buildGoogleSheetsUrl(SHEET_KONTAK) : null,
+
+  /**
+   * URL untuk data Edukasi & Kesenian Budaya (Tab: Budaya & Edukasi Bulak).
+   * Buat tab baru di spreadsheet dengan nama sheet sesuai SHEET_BUDAYA.
+   * Kolom: Nama | Deskripsi | Kategori | Foto
+   */
+  budaya: isConfigured ? buildGoogleSheetsUrl(SHEET_BUDAYA) : null,
 };

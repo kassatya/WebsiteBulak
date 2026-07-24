@@ -233,6 +233,18 @@ function mapKontakRow(row, index) {
   };
 }
 
+/* ── Mapper: row → format edukasi & kesenian budaya app ── */
+function mapBudayaRow(row, index) {
+  const rawImage = getVal(row, 'Foto', 'foto') || null;
+  return {
+    id: index + 1,
+    nama: getVal(row, 'Nama', 'nama') || '',
+    deskripsi: getVal(row, 'Deskripsi', 'deskripsi') || '',
+    kategori: getVal(row, 'Kategori', 'kategori') || 'Kesenian',
+    image: toDirectImageUrl(rawImage),
+  };
+}
+
 /**
  * Fetch data dari Google Sheets langsung.
  * Cek cache dulu → kalau ada & belum expired, pakai cache.
@@ -265,13 +277,13 @@ async function fetchGoogleSheet(url, cacheKey) {
 export function SiteDataProvider({ children }) {
   const [data, setData] = useState(siteConfig);
   const [loading, setLoading] = useState(() =>
-    Boolean(API_CONFIG.umkm || API_CONFIG.stats || API_CONFIG.artikel || API_CONFIG.kontak)
+    Boolean(API_CONFIG.umkm || API_CONFIG.stats || API_CONFIG.artikel || API_CONFIG.kontak || API_CONFIG.budaya)
   );
   const [error, setError] = useState(null);
 
   useEffect(() => {
     // Tidak ada API URL? Langsung pakai data statis.
-    if (!API_CONFIG.umkm && !API_CONFIG.stats && !API_CONFIG.artikel && !API_CONFIG.kontak) {
+    if (!API_CONFIG.umkm && !API_CONFIG.stats && !API_CONFIG.artikel && !API_CONFIG.kontak && !API_CONFIG.budaya) {
       setLoading(false);
       return;
     }
@@ -311,6 +323,14 @@ export function SiteDataProvider({ children }) {
           const rows = await fetchGoogleSheet(API_CONFIG.kontak, 'emergencyContacts');
           if (Array.isArray(rows) && rows.length > 0) {
             updates.emergencyContacts = rows.map(mapKontakRow);
+          }
+        }
+
+        // Fetch Edukasi & Kesenian Budaya dari Google Sheets
+        if (API_CONFIG.budaya) {
+          const rows = await fetchGoogleSheet(API_CONFIG.budaya, 'budaya');
+          if (Array.isArray(rows) && rows.length > 0) {
+            updates.budaya = rows.map(mapBudayaRow);
           }
         }
 
