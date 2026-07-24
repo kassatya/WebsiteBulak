@@ -50,8 +50,8 @@ function MapCard({ data }) {
   const hasEmbed = Boolean(data.embedUrl);
   const hasImage = Boolean(data.image);
 
-  // Tombol "Perbesar Peta" hanya muncul jika ada gambar statis (bukan embed)
-  const showZoomButton = hasImage && !hasEmbed;
+  // Tombol zoom hanya muncul jika ada gambar statis, tidak ada embed, DAN tidak ada gmapsUrl
+  const showZoomButton = hasImage && !hasEmbed && !data.gmapsUrl;
 
   const mapElement = (
     <div className="rounded-xl overflow-hidden border border-leaf-200 bg-white">
@@ -125,8 +125,35 @@ function MapCard({ data }) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mt-2.5">
         <p className="text-xs text-gray-400">{data.description}</p>
 
-        {/* Tombol aksi: "Perbesar Peta" jika ada gambar statis, "Buka di Google Maps" jika embed/maps */}
-        {showZoomButton ? (
+        {/* Tombol aksi: "Buka di Google Maps" jika ada gmapsUrl, atau "Perbesar Peta" jika hanya gambar statis */}
+        {data.gmapsUrl ? (
+          <a
+            href={data.gmapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-leaf-600 hover:text-leaf-700 transition-colors shrink-0 flex items-center gap-1"
+          >
+            <svg
+              className="w-3.5 h-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
+              />
+            </svg>
+            Buka di Google Maps
+          </a>
+        ) : showZoomButton ? (
           <button
             onClick={() => setOverlayOpen(true)}
             className="text-xs font-semibold text-leaf-600 hover:text-leaf-700 transition-colors shrink-0 flex items-center gap-1"
@@ -146,18 +173,7 @@ function MapCard({ data }) {
             </svg>
             Perbesar Peta
           </button>
-        ) : (
-          data.gmapsUrl && (
-            <a
-              href={data.gmapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-semibold text-leaf-600 hover:text-leaf-700 transition-colors shrink-0"
-            >
-              Buka di Google Maps ➜
-            </a>
-          )
-        )}
+        ) : null}
       </div>
 
       {/* Overlay lightbox */}
