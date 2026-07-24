@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 
+/**
+ * Deteksi apakah string adalah URL gambar (jpg, jpeg, png, gif, webp).
+ * Digunakan untuk field deskripsi yang bisa berupa teks atau link gambar.
+ */
+function isImageUrl(str) {
+  if (!str || typeof str !== 'string') return false;
+  return /^https?:\/\/.+\.(jpe?g|png|gif|webp)(\?.*)?$/i.test(str.trim());
+}
+
 /* ── Palet warna per kategori ── */
 const KATEGORI_STYLE = {
   Kesenian: {
@@ -48,6 +57,79 @@ const DEFAULT_STYLE = {
 
 const FILTER_TABS = ['Semua', 'Kesenian', 'Budaya', 'Edukasi'];
 
+/* ── Modal: tampilkan detail item ── */
+function CultureModal({ item, onClose }) {
+  if (!item) return null;
+
+  const style = KATEGORI_STYLE[item.kategori] ?? DEFAULT_STYLE;
+  const descIsImage = isImageUrl(item.deskripsi);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      onClick={onClose}
+      style={{ backgroundColor: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }}
+    >
+      <div
+        className="relative bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+        style={{ animation: 'overlayFadeIn 0.2s ease' }}
+      >
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-black/20 text-white hover:bg-black/40 transition-colors"
+          aria-label="Tutup"
+        >
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        {descIsImage ? (
+          /* ── Mode Gambar ── */
+          <div className="flex flex-col">
+            <div className="p-5 pb-3 border-b border-warm-100">
+              <span className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold mb-2 ${style.badge}`}>
+                {item.kategori}
+              </span>
+              <h3 className="text-lg font-semibold text-gray-900 leading-snug">{item.nama}</h3>
+            </div>
+            <img
+              src={item.deskripsi}
+              alt={item.nama}
+              className="w-full h-auto object-contain"
+            />
+          </div>
+        ) : (
+          /* ── Mode Teks ── */
+          <>
+            {/* Header gambar / placeholder */}
+            <div className={`relative h-44 bg-gradient-to-br ${style.placeholder} flex items-center justify-center overflow-hidden shrink-0`}>
+              {item.image ? (
+                <img src={item.image} alt={item.nama} className="w-full h-full object-cover" />
+              ) : (
+                <span className={style.iconColor}>{style.icon}</span>
+              )}
+              <span className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold ${style.badge}`}>
+                {item.kategori}
+              </span>
+            </div>
+
+            {/* Body */}
+            <div className="p-6">
+              <h3 className="text-xl font-semibold text-gray-900 mb-3 leading-snug">{item.nama}</h3>
+              <p className="text-sm text-gray-500 leading-relaxed font-light whitespace-pre-line">
+                {item.deskripsi}
+              </p>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /* ── Skeleton card ── */
 function SkeletonCard() {
   return (
@@ -66,13 +148,17 @@ function SkeletonCard() {
 }
 
 /* ── Single culture card ── */
-function CultureCard({ item }) {
+function CultureCard({ item, onClick }) {
   const style = KATEGORI_STYLE[item.kategori] ?? DEFAULT_STYLE;
   const [imgError, setImgError] = useState(false);
   const showPlaceholder = !item.image || imgError;
+  const descIsImage = isImageUrl(item.deskripsi);
 
   return (
-    <div className="group rounded-2xl overflow-hidden border border-warm-200 bg-white shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+    <div
+      className="group rounded-2xl overflow-hidden border border-warm-200 bg-white shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+      onClick={onClick}
+    >
       {/* Gambar / Placeholder */}
       <div className="relative h-44 overflow-hidden">
         {showPlaceholder ? (
@@ -99,7 +185,10 @@ function CultureCard({ item }) {
           {item.nama}
         </h3>
         <p className="text-xs text-gray-500 leading-relaxed font-light line-clamp-3">
-          {item.deskripsi}
+          {descIsImage
+            ? <span className="italic text-leaf-500">📷 Klik untuk lihat gambar</span>
+            : item.deskripsi
+          }
         </p>
       </div>
     </div>
@@ -110,6 +199,7 @@ function CultureCard({ item }) {
 export default function CultureSection() {
   const { budaya, loading } = useSiteData();
   const [activeFilter, setActiveFilter] = useState('Semua');
+  const [selected, setSelected] = useState(null);
 
   const filtered =
     activeFilter === 'Semua'
@@ -128,7 +218,7 @@ export default function CultureSection() {
         {/* Section Header */}
         <div className="max-w-xl mb-10">
           <p className="text-xs text-leaf-600 font-medium uppercase tracking-widest mb-2">
-            Warisan & Pembelajaran
+            Warisan &amp; Pembelajaran
           </p>
           <h2 className="text-2xl md:text-[1.7rem] font-semibold text-leaf-900">
             Edukasi &amp; Kesenian Budaya
@@ -163,7 +253,9 @@ export default function CultureSection() {
           {loading
             ? Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)
             : filtered.length > 0
-            ? filtered.map((item) => <CultureCard key={item.id} item={item} />)
+            ? filtered.map((item) => (
+                <CultureCard key={item.id} item={item} onClick={() => setSelected(item)} />
+              ))
             : (
               <div className="col-span-full text-center py-16 text-gray-400">
                 <svg className="w-10 h-10 mx-auto mb-3 text-warm-200" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor">
@@ -174,6 +266,9 @@ export default function CultureSection() {
             )}
         </div>
       </div>
+
+      {/* Modal Detail */}
+      <CultureModal item={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

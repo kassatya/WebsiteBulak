@@ -185,56 +185,9 @@ export const siteConfig = {
   ],
 
   /* ─── Edukasi & Kesenian Budaya ─── */
-  budaya: [
-    {
-      id: 1,
-      nama: 'Karawitan',
-      deskripsi:
-        'Seni musik tradisional Jawa menggunakan gamelan yang terus dilestarikan oleh warga Padukuhan Bulak lintas generasi.',
-      kategori: 'Kesenian',
-      image: null,
-    },
-    {
-      id: 2,
-      nama: 'Ketoprak',
-      deskripsi:
-        'Seni pertunjukan teater rakyat Jawa yang memadukan drama, tari, dan musik gamelan dengan lakon cerita rakyat.',
-      kategori: 'Kesenian',
-      image: null,
-    },
-    {
-      id: 3,
-      nama: 'Jamasan',
-      deskripsi:
-        'Tradisi ritual pembersihan benda-benda pusaka sebagai wujud syukur dan penghormatan kepada leluhur yang dijaga secara turun-temurun.',
-      kategori: 'Budaya',
-      image: null,
-    },
-    {
-      id: 4,
-      nama: 'Baritan Suran',
-      deskripsi:
-        'Upacara tradisional menyambut bulan Sura (Muharam) sebagai ungkapan rasa syukur dan doa keselamatan warga padukuhan.',
-      kategori: 'Budaya',
-      image: null,
-    },
-    {
-      id: 5,
-      nama: 'Kelompok Belajar Warga',
-      deskripsi:
-        'Program edukasi non-formal untuk meningkatkan keterampilan warga, mencakup literasi, numerasi, dan kecakapan hidup.',
-      kategori: 'Edukasi',
-      image: null,
-    },
-    {
-      id: 6,
-      nama: 'BKB & BKL',
-      deskripsi:
-        'Bina Keluarga Balita dan Bina Keluarga Lansia — program pemberdayaan keluarga untuk tumbuh kembang anak dan kesejahteraan lansia.',
-      kategori: 'Edukasi',
-      image: null,
-    },
-  ],
+  // Data diisi melalui Google Sheets tab "Budaya & Edukasi Bulak"
+  // Kolom: Nama | Deskripsi | Kategori | Foto
+  budaya: [],
 
   /* ─── Nomor Darurat & Kontak Penting ─── */
   emergencyContacts: [

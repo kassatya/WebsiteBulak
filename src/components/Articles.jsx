@@ -4,6 +4,15 @@ import { useSiteData } from '../context/SiteDataContext';
 /* ── Batas karakter isi artikel di kartu landing page ── */
 const CONTENT_LIMIT = 100;
 
+/**
+ * Deteksi apakah string adalah URL gambar (jpg, jpeg, png, gif, webp).
+ * Digunakan untuk field deskripsi/konten yang bisa berupa teks atau link gambar.
+ */
+function isImageUrl(str) {
+  if (!str || typeof str !== 'string') return false;
+  return /^https?:\/\/.+\.(jpe?g|png|gif|webp)(\?.*)?$/i.test(str.trim());
+}
+
 function truncate(text, limit) {
   if (!text || text.length <= limit) return text;
   return text.slice(0, limit).trimEnd() + '…';
@@ -11,6 +20,8 @@ function truncate(text, limit) {
 
 function ArticleModal({ article, onClose }) {
   if (!article) return null;
+
+  const contentIsImage = isImageUrl(article.content);
 
   return (
     <div
@@ -36,47 +47,65 @@ function ArticleModal({ article, onClose }) {
           </svg>
         </button>
 
-        {/* Image */}
-        <div className="relative h-56 sm:h-72 bg-gradient-to-br from-leaf-100 to-leaf-200 flex items-center justify-center overflow-hidden shrink-0">
-          {article.image ? (
-            <img
-              src={article.image}
-              alt={article.title}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="flex flex-col items-center gap-1.5 text-leaf-700">
-              <svg className="w-12 h-12 opacity-65" fill="none" viewBox="0 0 24 24" strokeWidth={1.2} stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z" />
-              </svg>
-              <span className="text-[11px] font-medium tracking-wide uppercase opacity-75">Kabar Bulak</span>
+        {contentIsImage ? (
+          /* ── Mode Gambar: header info di atas, gambar di bawah ── */
+          <div className="flex flex-col">
+            <div className="p-5 pb-3 border-b border-warm-100">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400 mb-1">
+                <span>Oleh: <strong className="text-leaf-700">{article.author}</strong></span>
+                <span>·</span>
+                <span>{article.date}</span>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 leading-snug">{article.title}</h3>
             </div>
-          )}
-        </div>
-
-        {/* Body */}
-        <div className="p-6 sm:p-8 flex-1 overflow-y-auto">
-          {/* Metadata */}
-          <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400 mb-3">
-            <span>Oleh: <strong className="text-leaf-700">{article.author}</strong></span>
-            <span>·</span>
-            <span>{article.date}</span>
+            <img
+              src={article.content}
+              alt={article.title}
+              className="w-full h-auto object-contain"
+            />
           </div>
+        ) : (
+          /* ── Mode Teks: tampilan artikel normal ── */
+          <>
+            {/* Image header */}
+            <div className="relative h-56 sm:h-72 bg-gradient-to-br from-leaf-100 to-leaf-200 flex items-center justify-center overflow-hidden shrink-0">
+              {article.image ? (
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="flex flex-col items-center gap-1.5 text-leaf-700">
+                  <svg className="w-12 h-12 opacity-65" fill="none" viewBox="0 0 24 24" strokeWidth={1.2} stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z" />
+                  </svg>
+                  <span className="text-[11px] font-medium tracking-wide uppercase opacity-75">Kabar Bulak</span>
+                </div>
+              )}
+            </div>
 
-          {/* Title */}
-          <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-4 leading-snug">
-            {article.title}
-          </h3>
-
-          {/* Content */}
-          <p className="text-sm text-gray-500 leading-relaxed font-light whitespace-pre-line">
-            {article.content}
-          </p>
-        </div>
+            {/* Body */}
+            <div className="p-6 sm:p-8 flex-1 overflow-y-auto">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400 mb-3">
+                <span>Oleh: <strong className="text-leaf-700">{article.author}</strong></span>
+                <span>·</span>
+                <span>{article.date}</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-4 leading-snug">
+                {article.title}
+              </h3>
+              <p className="text-sm text-gray-500 leading-relaxed font-light whitespace-pre-line">
+                {article.content}
+              </p>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
 }
+
 
 export default function Articles() {
   const { articles, loading } = useSiteData();
@@ -168,7 +197,10 @@ export default function Articles() {
 
                     {/* Summary */}
                     <p className="text-xs text-gray-400 leading-relaxed font-light flex-1 mb-4">
-                      {truncate(article.content, CONTENT_LIMIT)}
+                      {isImageUrl(article.content)
+                        ? <span className="italic text-leaf-500">📷 Klik untuk lihat gambar</span>
+                        : truncate(article.content, CONTENT_LIMIT)
+                      }
                     </p>
 
                     {/* Action */}
