@@ -245,6 +245,18 @@ function mapBudayaRow(row, index) {
   };
 }
 
+/* ── Mapper: row → format fasilitas umum app ── */
+function mapFasilitasRow(row, index) {
+  const rawImage = getVal(row, 'Foto', 'foto') || null;
+  return {
+    id: index + 1,
+    nama: getVal(row, 'Nama', 'nama') || '',
+    deskripsi: getVal(row, 'Deskripsi', 'deskripsi') || '',
+    kategori: getVal(row, 'Kategori', 'kategori') || 'Umum',
+    image: toDirectImageUrl(rawImage),
+  };
+}
+
 /**
  * Fetch data dari Google Sheets langsung.
  * Cek cache dulu → kalau ada & belum expired, pakai cache.
@@ -277,13 +289,13 @@ async function fetchGoogleSheet(url, cacheKey) {
 export function SiteDataProvider({ children }) {
   const [data, setData] = useState(siteConfig);
   const [loading, setLoading] = useState(() =>
-    Boolean(API_CONFIG.umkm || API_CONFIG.stats || API_CONFIG.artikel || API_CONFIG.kontak || API_CONFIG.budaya)
+    Boolean(API_CONFIG.umkm || API_CONFIG.stats || API_CONFIG.artikel || API_CONFIG.kontak || API_CONFIG.budaya || API_CONFIG.fasilitasUmum)
   );
   const [error, setError] = useState(null);
 
   useEffect(() => {
     // Tidak ada API URL? Langsung pakai data statis.
-    if (!API_CONFIG.umkm && !API_CONFIG.stats && !API_CONFIG.artikel && !API_CONFIG.kontak && !API_CONFIG.budaya) {
+    if (!API_CONFIG.umkm && !API_CONFIG.stats && !API_CONFIG.artikel && !API_CONFIG.kontak && !API_CONFIG.budaya && !API_CONFIG.fasilitasUmum) {
       setLoading(false);
       return;
     }
@@ -331,6 +343,14 @@ export function SiteDataProvider({ children }) {
           const rows = await fetchGoogleSheet(API_CONFIG.budaya, 'budaya');
           if (Array.isArray(rows) && rows.length > 0) {
             updates.budaya = rows.map(mapBudayaRow);
+          }
+        }
+
+        // Fetch Fasilitas Umum dari Google Sheets
+        if (API_CONFIG.fasilitasUmum) {
+          const rows = await fetchGoogleSheet(API_CONFIG.fasilitasUmum, 'fasilitasUmum');
+          if (Array.isArray(rows) && rows.length > 0) {
+            updates.fasilitasUmum = rows.map(mapFasilitasRow);
           }
         }
 

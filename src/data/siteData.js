@@ -154,12 +154,15 @@ export const siteConfig = {
     title: 'Profil Padukuhan',
     subtitle: 'Sejarah, Visi & Misi Padukuhan Bulak',
     sejarah: 'Padukuhan Bulak merupakan salah satu wilayah yang masyarakatnya terus menjaga identitas budaya dan tradisi seperti Karawitan, Ketoprak, Jamasan, dan Baritan Suran. Wilayah ini memiliki potensi pertanian dan UMKM yang berkembang. Selain itu, Padukuhan Bulak memiliki paguyuban kelompok tani, kesenian, BKB dan BKL serta karang taruna yang berkomitmen untuk melestarikan nilai-nilai dan budaya lokal.',
-    visi: 'Terwujudnya Padukuhan Bulak yang mandiri, sejahtera, dan berbudaya melalui optimalisasi potensi lokal dan partisipasi aktif masyarakat.',
+    visi: 'Bersama masyarakat kita wujudkan Desa Tuksono yang bersih, jujur, amanah demi tercapainya masyarakat yang religius, adil, makmur dan berkepribadian yang luhur.',
     misi: [
-      'Pemerintahan Bersih : Menyelenggarakan tata kelola pemerintahan yang bersih, transparan, dan akuntabel guna melayani warga secara maksimal.',
-      'Pengembangan SDM : Meningkatkan kualitas sumber daya manusia (SDM) melalui pendidikan, keterampilan, dan peningkatan kesehatan masyarakat.',
-      'Optimalisasi Potensi Lokal : Mendorong pertumbuhan ekonomi warga dengan memaksimalkan potensi lokal, seperti kerajinan, UMKM, dan sektor peternakan.',
-      'Kelestarian Budaya dan Lingkungan : Melestarikan nilai-nilai budaya luhur serta menjaga kelestarian lingkungan hidup.',
+      'Memperkokoh persatuan dan kerukunan antar warga Desa Tuksono tanpa memandang agama, status sosial, golongan dan mengusahakan peningkatan kesejahteraan kegiatan keagamaan.',
+      'Memberdayakan semua elemen masyarakat dalam proses pembangunan mulai perencanaan, pelaksanaan, dan pengawasan sebagai upaya mewujudkan pembangunan yang berkualitas, transparan dan dapat dipertanggungjawabkan.',
+      'Memaksimalkan kinerja perangkat desa sesuai tugas pokok dan fungsi demi tercapainya pelayanan kepada masyarakat yang prima.',
+      'Melestarikan adat tradisi, seni, dan budaya yang sudah ada di masyarakat untuk mewujudkan jati diri Tuksono sebagai Desa Budaya.',
+      'Membina, mengembangkan, dan selalu koordinasi untuk memfungsikan LPMD, PKK, Karang Taruna, FKPM, dan lembaga kemasyarakatan lainnya demi tercapainya suasana yang aman, tentram, damai, dan nyaman di kalangan masyarakat.',
+      'Membina dan memfungsikan generasi muda melalui karang taruna sebagai tulang punggung desa yang memiliki budi pekerti yang luhur dan mandiri dalam menyikapi Tuksono sebagai kawasan industri sehingga warga Tuksono bisa menjadi pelaku bukan hanya jadi penonton.',
+      'Mencermati ulang bantuan bagi masyarakat kurang mampu, kaum difabel dan lansia agar tidak salah sasaran.',
     ],
     image: null, // Ganti dengan gambar profil padukuhan
   },
@@ -188,6 +191,11 @@ export const siteConfig = {
   // Data diisi melalui Google Sheets tab "Budaya & Edukasi Bulak"
   // Kolom: Nama | Deskripsi | Kategori | Foto
   budaya: [],
+
+  /* ─── Fasilitas Umum ─── */
+  // Data diisi melalui Google Sheets tab "Fasilitas Umum Bulak"
+  // Kolom: Nama | Deskripsi | Kategori | Foto
+  fasilitasUmum: [],
 
   /* ─── Nomor Darurat & Kontak Penting ─── */
   emergencyContacts: [

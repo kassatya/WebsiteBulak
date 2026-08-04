@@ -35,6 +35,7 @@ const SHEET_STATS = 'Statistik Bulak';
 const SHEET_ARTIKEL = 'Artikel Bulak';
 const SHEET_KONTAK = 'Kontak & Nomor Darurat Bulak';
 const SHEET_BUDAYA = 'Budaya & Edukasi Bulak';
+const SHEET_FASILITAS = 'Fasilitas Umum Bulak';
 
 /**
  * Membangun URL Google Sheets gviz/tq untuk mengambil data
@@ -76,4 +77,11 @@ export const API_CONFIG = {
    * Kolom: Nama | Deskripsi | Kategori | Foto
    */
   budaya: isConfigured ? buildGoogleSheetsUrl(SHEET_BUDAYA) : null,
+
+  /**
+   * URL untuk data Fasilitas Umum (Tab: Fasilitas Umum Bulak).
+   * Buat tab baru di spreadsheet dengan nama tab persis: "Fasilitas Umum Bulak".
+   * Kolom: Nama | Deskripsi | Kategori | Foto
+   */
+  fasilitasUmum: isConfigured ? buildGoogleSheetsUrl(SHEET_FASILITAS) : null,
 };
